@@ -10,6 +10,7 @@ import { guardOffline } from './support/offline';
 import { mockApi, type MockApi } from './support/mock-api';
 import { addGraph, expectCanvasMatchesStore, graphOf, openEditor } from './support/editor';
 import { TOUR_STEPS } from '../src/lib/features/utilities/tour-steps';
+import { DEMO_VIDEO_URL } from '../src/lib/features/utilities/demo-video';
 
 let unexpected: string[];
 let api: MockApi;
@@ -167,6 +168,14 @@ test('P-12 the guided tour walks every step on the first visit only', async ({ p
 	await page.reload();
 	await expect(page.locator('#cy')).toBeVisible();
 	await expect(page.locator('#guided-tour')).toHaveCount(0);
+});
+
+test('the toolbar Demo link opens the demo video URL in a new tab', async ({ page }) => {
+	await openEditor(page);
+	const demo = page.locator('#demo-link');
+	await expect(demo).toHaveAttribute('href', DEMO_VIDEO_URL);
+	await expect(demo).toHaveAttribute('target', '_blank');
+	await expect(demo).toHaveAttribute('rel', /noopener/);
 });
 
 test('P-12 Escape skips the tour', async ({ page }) => {

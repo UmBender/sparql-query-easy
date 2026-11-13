@@ -16,8 +16,10 @@
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import SearchIcon from '@lucide/svelte/icons/search';
 	import CircleHelpIcon from '@lucide/svelte/icons/circle-help';
+	import VideoIcon from '@lucide/svelte/icons/video';
 	import ClipboardListIcon from '@lucide/svelte/icons/clipboard-list';
 	import { resolve } from '$app/paths';
+	import { DEMO_VIDEO_URL } from '#lib/features/utilities/demo-video.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { IconButton } from '#lib/components/ui/icon-button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -142,6 +144,16 @@
 			href={resolve('/help')}
 		>
 			<CircleHelpIcon />Help
+		</Button>
+		<Button
+			variant="ghost"
+			class="text-brand-foreground hover:bg-brand-foreground/15 hover:text-brand-foreground"
+			id="demo-link"
+			href={DEMO_VIDEO_URL}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			<VideoIcon />Demo
 		</Button>
 		<Button
 			id="study-link"
