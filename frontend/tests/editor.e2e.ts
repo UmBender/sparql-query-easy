@@ -568,6 +568,58 @@ test('G-07 a click that moves a little still ends the connection and never drags
 	await expect.poll(position).not.toBe(before);
 });
 
+test('G-07 G-08 clicking or Alt+clicking the source node does not create a self-loop, and an existing self-loop is drawn and removable (BUG-015)', async ({
+	page
+}) => {
+	const eevee = '<https://e/Eevee>';
+	await addGraph(page, [
+		{ kind: 'entity', id: eevee, label: 'Eevee', x: 200, y: 250 },
+		{ kind: 'variable', id: '?item', x: 450, y: 250 }
+	]);
+
+	// Alt+clicking the source node in place adds no self-loop.
+	const itemPos = await nodePagePosition(page, '?item');
+	await page.keyboard.down('Alt');
+	await page.mouse.move(itemPos.x, itemPos.y);
+	await page.mouse.down();
+	await page.mouse.move(itemPos.x + 10, itemPos.y + 5);
+	await page.mouse.up();
+	await page.keyboard.up('Alt');
+	expect((await graphOf(page)).edges).toEqual([]);
+
+	// Clicking the source node during a pending connection keeps the connection pending;
+	// dragging from the source node to the destination node completes it.
+	await clickNode(page, '?item');
+	await menu(page).getByRole('button', { name: 'Connect with variable predicate' }).click();
+	await expect(page.locator('#connection-preview')).toBeVisible();
+	await clickNode(page, '?item');
+	expect((await graphOf(page)).edges).toEqual([]);
+	await expect(page.locator('#connection-preview')).toBeVisible();
+	await expect(menu(page)).toBeHidden();
+
+	const eeveePos = await nodePagePosition(page, eevee);
+	await page.mouse.move(itemPos.x, itemPos.y);
+	await page.mouse.down();
+	await page.mouse.move(eeveePos.x, eeveePos.y, { steps: 5 });
+	await page.mouse.up();
+	await expect
+		.poll(async () =>
+			(await graphOf(page)).edges.map((edge) => edge.split('|').slice(1).join('|'))
+		)
+		.toEqual([`?item|?predicate_1|${eevee}`]);
+
+	// A self-loop present in a graph renders outside the 120 px node and opens the edge menu.
+	await addGraph(page, [
+		{ edge: 'loop', source: '?item', target: '?item', predicate: '?predicate_2', label: '?' }
+	]);
+	await clickEdge(page, 'loop');
+	await expect(edgeMenu(page)).toBeVisible();
+	await edgeMenu(page).getByRole('button', { name: 'Remove relation' }).click();
+	expect((await graphOf(page)).edges.map((edge) => edge.split('|').slice(1).join('|'))).toEqual([
+		`?item|?predicate_1|${eevee}`
+	]);
+});
+
 test('G-08 Alt+drag adds a variable relation to a node, or a new variable node', async ({
 	page
 }) => {

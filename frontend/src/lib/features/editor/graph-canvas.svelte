@@ -129,9 +129,14 @@
 			drag = null;
 			if (!current || !original?.altKey) return;
 			const released = event.position;
+			if (Math.hypot(current.origin.x - released.x, current.origin.y - released.y) < 30)
+				return;
 			const nearby = cy.nodes().filter((node) => {
 				const position = node.position();
-				return Math.hypot(position.x - released.x, position.y - released.y) < 30;
+				return (
+					node.id() !== current.source.id() &&
+					Math.hypot(position.x - released.x, position.y - released.y) < 30
+				);
 			});
 			if (nearby.length) store.dragConnect(current.source.id(), nearby.first().id());
 			else store.dragToNewVariable(current.source.id(), { x: released.x, y: released.y });
@@ -152,8 +157,11 @@
 		});
 		cy.on('tapend', 'node', (event: EventObject) => {
 			const id = event.target.id();
-			if (controller.connection && pressed === id) {
-				controller.completeConnection(id);
+			const sourceId = controller.connection?.sourceId;
+			if (sourceId) {
+				if (id !== sourceId && (pressed === id || pressed === sourceId)) {
+					controller.completeConnection(id);
+				}
 				connectedOnRelease = true;
 			}
 			pressed = null;

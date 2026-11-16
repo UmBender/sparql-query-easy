@@ -182,7 +182,7 @@ export class EditorController {
 	}
 	completeConnection(targetId: string) {
 		const connection = this.connection;
-		if (!connection) return;
+		if (!connection || targetId === connection.sourceId) return;
 		this.connection = null;
 		if (
 			!nodeById(this.store.graph, connection.sourceId) ||

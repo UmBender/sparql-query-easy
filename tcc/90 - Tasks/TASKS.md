@@ -70,6 +70,7 @@ Ordered by dependencies, then priority among selection candidates. See [worker r
 | BUG-012 | DONE | P1 | bug | [View SPARQL shows a MAX, MIN or other value filter as an exact value](<items/BUG-012-view-sparql-ignores-filters.md>) |
 | FE-044 | DONE | P1 | frontend | [Draw and edit the query graph on a Cytoscape canvas driven by the store](<items/FE-044-graph-canvas.md>) |
 | BUG-014 | DONE | P1 | bug | [Keep the node action list inside the canvas and scrollable when predicate choices overflow](<items/BUG-014-node-action-menu-scroll.md>) |
+| BUG-015 | DONE | P1 | bug | [Prevent accidental self-loops when connecting nodes and render loop edges outside 120px nodes](<items/BUG-015-invisible-self-loop-and-source-click.md>) |
 | DATA-003 | DONE | P1 | data | [Extend PokemonGen1 with per-Pokémon strengths and Pokédex lore links](<items/DATA-003-pokemon-matchups-and-lore.md>) |
 | OPS-001 | DONE | P2 | operations | [Define container and JVM runtime packaging](<items/OPS-001-container-runtime.md>) |
 | DEC-009 | DONE | P1 | decision | [Decide captured C# versus Kotlin health response contract](<items/DEC-009-health-response-contract.md>) |

@@ -67,6 +67,11 @@ export function graphStylesheet(tokens: Tokens = defaultTokens): StyleRule[] {
 			}
 		},
 		{
+			// BUG-015: default step 40 puts loop control points at 56 px, inside the 60 px node radius.
+			selector: 'edge:loop',
+			style: { 'control-point-step-size': graph.edge.loopStepSize }
+		},
+		{
 			// FE-057: same look as a defined predicate, only the colour is the variable green.
 			selector: 'edge[kind = "variable"]',
 			style: {

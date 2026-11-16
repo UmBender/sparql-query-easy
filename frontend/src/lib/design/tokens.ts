@@ -69,7 +69,14 @@ export type NodeKindName =
 export type GraphTokens = {
 	nodes: Record<NodeKindName, NodeKindStyle>;
 	/** Relations: line, label text and label background of a defined (fixed) predicate. */
-	edge: { line: string; width: number; label: string; labelBackground: string };
+	edge: {
+		line: string;
+		width: number;
+		label: string;
+		labelBackground: string;
+		/** Loop control-point step so 1.4 × step exceeds the 60 px node radius (BUG-015). */
+		loopStepSize: number;
+	};
 	/**
 	 * A variable predicate (FE-057): the same look as a defined one, with the
 	 * variable green on the line, arrowhead and label text instead of blue.
@@ -238,7 +245,13 @@ export const tokens: Tokens = {
 				height: 50
 			}
 		},
-		edge: { line: '#4472c4', width: 3, label: '#2f5597', labelBackground: '#ffffff' },
+		edge: {
+			line: '#4472c4',
+			width: 3,
+			label: '#2f5597',
+			labelBackground: '#ffffff',
+			loopStepSize: 100
+		},
 		variableEdge: { line: '#6a9141', label: '#3b6e22' },
 		filterEdge: { label: '#1a2433', labelBackground: '#8497b0' },
 		selected: '#1565c0',

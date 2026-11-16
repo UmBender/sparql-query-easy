@@ -48,10 +48,15 @@ describe('design tokens', () => {
 				'node.selected',
 				'node.rejected',
 				'edge.selected',
+				'edge:loop',
 				'.emphasis',
 				'node.hover',
 				'edge[kind = "variable"]'
 			])
+		);
+		const loopRule = graphStylesheet().find((rule) => rule.selector === 'edge:loop');
+		expect(loopRule?.style['control-point-step-size']).toBeGreaterThan(
+			tokens.graph.nodes.entity.width / 2
 		);
 	});
 
