@@ -39,11 +39,13 @@
 	$effect(() => {
 		void title;
 		void choices;
+		void anchor?.width;
+		void anchor?.height;
 		if (element) size = { width: element.offsetWidth, height: element.offsetHeight };
 	});
 
 	const button =
-		'w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none';
+		'w-full rounded-md px-2 py-1.5 text-left text-sm break-words hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none';
 </script>
 
 {#if (nodeMenu || edgeMenu) && placed}
@@ -53,18 +55,18 @@
 		data-node-id={nodeMenu?.node.id}
 		data-edge-id={edgeMenu?.edge.id}
 		aria-labelledby="action-menu-title"
-		class="absolute z-(--z-menu) flex w-56 flex-col gap-1 rounded-lg border bg-popover p-2 text-popover-foreground shadow-md"
+		class="absolute z-(--z-menu) flex max-h-[calc(100%-1rem)] w-56 max-w-[calc(100%-1rem)] flex-col gap-1 overflow-y-auto rounded-lg border bg-popover p-2 text-popover-foreground shadow-md"
 		style:left="{placed.left}px"
 		style:top="{placed.top}px"
 		style:visibility={placed.visible ? 'visible' : 'hidden'}
 	>
 		<p
 			id="action-menu-title"
-			class="px-2 pb-1 text-xs font-semibold break-words text-muted-foreground"
+			class="shrink-0 px-2 pb-1 text-xs font-semibold break-words text-muted-foreground"
 		>
 			{title}
 		</p>
-		<ul class="flex flex-col">
+		<ul class="flex shrink-0 flex-col">
 			{#if nodeMenu}
 				{#each nodeMenu.actions as action (action.id)}
 					<li>

@@ -68,6 +68,8 @@ Ordered by dependencies, then priority among selection candidates. See [worker r
 | BUG-008 | DONE | P1 | bug | [Edges can be added when the app is opened over plain HTTP on a LAN address](<items/BUG-008-edges-over-plain-http-lan.md>) |
 | BUG-009 | DONE | P1 | bug | [Nodes added by search or Explore relationships land on top of the first node](<items/BUG-009-new-nodes-stack-on-first-node.md>) |
 | BUG-012 | DONE | P1 | bug | [View SPARQL shows a MAX, MIN or other value filter as an exact value](<items/BUG-012-view-sparql-ignores-filters.md>) |
+| FE-044 | DONE | P1 | frontend | [Draw and edit the query graph on a Cytoscape canvas driven by the store](<items/FE-044-graph-canvas.md>) |
+| BUG-014 | DONE | P1 | bug | [Keep the node action list inside the canvas and scrollable when predicate choices overflow](<items/BUG-014-node-action-menu-scroll.md>) |
 | DATA-003 | DONE | P1 | data | [Extend PokemonGen1 with per-Pokémon strengths and Pokédex lore links](<items/DATA-003-pokemon-matchups-and-lore.md>) |
 | OPS-001 | DONE | P2 | operations | [Define container and JVM runtime packaging](<items/OPS-001-container-runtime.md>) |
 | DEC-009 | DONE | P1 | decision | [Decide captured C# versus Kotlin health response contract](<items/DEC-009-health-response-contract.md>) |
@@ -80,7 +82,6 @@ Ordered by dependencies, then priority among selection candidates. See [worker r
 | DEC-016 | DONE | P1 | decision | [Decide how the T10 brief changes the test and CI contract of QUAL-007](<items/DEC-016-t10-test-ci-brief-differences.md>) |
 | OPS-006 | DONE | P1 | operations | [Run db, backend and web together with Docker Compose](<items/OPS-006-docker-compose-stack.md>) |
 | DEC-017 | DONE | P1 | decision | [Decide how the T11 brief changes the deployment contract of OPS-001 and OPS-006](<items/DEC-017-t11-deploy-brief-differences.md>) |
-| FE-044 | DONE | P1 | frontend | [Draw and edit the query graph on a Cytoscape canvas driven by the store](<items/FE-044-graph-canvas.md>) |
 | FE-045 | DONE | P1 | frontend | [Edit value and value-variable filters with histogram and text suggestions](<items/FE-045-filter-editor.md>) |
 | FE-046 | DONE | P1 | frontend | [Run the query as ordered stages, choose values and apply them to the graph](<items/FE-046-run-query-exploration.md>) |
 | FE-047 | DONE | P1 | frontend | [Show the filter funnel with switchable steps and kept/total badges](<items/FE-047-filter-funnel-and-badges.md>) |

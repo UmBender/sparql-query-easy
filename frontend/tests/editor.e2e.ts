@@ -478,6 +478,47 @@ test('G-07 connect with a variable or a defined predicate; Escape and the backgr
 		]);
 });
 
+test('G-07 a long defined-predicate list stays inside the canvas and scrolls to the last choice (BUG-014)', async ({
+	page
+}) => {
+	api.override('/api/query/relationships', () => ({
+		data: Array.from({ length: 30 }, (_, index) => ({
+			propertyId: `<https://example.test/p${index + 1}>`,
+			propertyLabel: `predicate ${index + 1}`,
+			propertyType: 'objeto'
+		}))
+	}));
+	await addGraph(page, [
+		{ kind: 'entity', id: '<https://e/eevee>', label: 'Eevee', x: 200, y: 250 },
+		{ kind: 'variable', id: '?target', x: 500, y: 250 }
+	]);
+	await clickNode(page, '<https://e/eevee>');
+	await menu(page).getByRole('button', { name: 'Connect with defined predicate' }).click();
+	await expect(menu(page).getByText('Choose a predicate:')).toBeVisible();
+
+	const box = (await menu(page).boundingBox())!;
+	const canvas = (await page.locator('#cy').boundingBox())!;
+	expect(box.y).toBeGreaterThanOrEqual(canvas.y);
+	expect(box.y + box.height).toBeLessThanOrEqual(canvas.y + canvas.height);
+
+	const metrics = await menu(page).evaluate((el) => ({
+		scrollHeight: el.scrollHeight,
+		clientHeight: el.clientHeight
+	}));
+	expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+
+	const lastPredicate = menu(page).getByRole('button', { name: 'predicate 30', exact: true });
+	await lastPredicate.scrollIntoViewIfNeeded();
+	expect(await menu(page).evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+	await lastPredicate.click();
+	await clickNode(page, '?target');
+	await expect
+		.poll(async () =>
+			(await graphOf(page)).edges.map((edge) => edge.split('|').slice(1).join('|'))
+		)
+		.toEqual(['<https://e/eevee>|<https://example.test/p30>|?target']);
+});
+
 test('G-07 a click that moves a little still ends the connection and never drags the destination (BUG-007)', async ({
 	page
 }) => {
