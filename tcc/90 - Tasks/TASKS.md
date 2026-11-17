@@ -71,6 +71,24 @@ Ordered by dependencies, then priority among selection candidates. See [worker r
 | FE-044 | DONE | P1 | frontend | [Draw and edit the query graph on a Cytoscape canvas driven by the store](<items/FE-044-graph-canvas.md>) |
 | BUG-014 | DONE | P1 | bug | [Keep the node action list inside the canvas and scrollable when predicate choices overflow](<items/BUG-014-node-action-menu-scroll.md>) |
 | BUG-015 | DONE | P1 | bug | [Prevent accidental self-loops when connecting nodes and render loop edges outside 120px nodes](<items/BUG-015-invisible-self-loop-and-source-click.md>) |
+| DEC-015 | DONE | P1 | decision | [Decide how the T9 brief changes the questionnaire and consent contract of STUDY-002](<items/DEC-015-t9-questionnaire-brief-differences.md>) |
+| STUDY-008 | DONE | P1 | fullstack | [Ask logged-in users for research consent and store it before any response](<items/STUDY-008-research-consent.md>) |
+| STUDY-009 | DONE | P1 | fullstack | [Store the two questionnaire definitions and render them with the same validation on both sides](<items/STUDY-009-form-definitions.md>) |
+| FE-048 | DONE | P1 | frontend | [Upload triples, load and export queries, auto layout and the guided tour](<items/FE-048-editor-utilities.md>) |
+| FE-053 | DONE | P1 | refactor | [Let the query editor start from a given query and endpoint and host an extra panel](<items/FE-053-reusable-query-editor.md>) |
+| DEC-012 | DONE | P2 | decision | [Decide whether persistence tests keep embedded PostgreSQL or move to Testcontainers](<items/DEC-012-test-database-engine.md>) |
+| QUAL-011 | DONE | P2 | quality | [Run the persistence and real-stack tests on Testcontainers PostgreSQL](<items/QUAL-011-testcontainers-postgres.md>) |
+| STUDY-006 | DONE | P1 | fullstack | [Let an admin create, edit and retire proposed tasks by drawing the reference query](<items/STUDY-006-admin-task-management.md>) |
+| STUDY-007 | DONE | P1 | fullstack | [Let an admin put participants in groups and give each group its own tasks](<items/STUDY-007-participant-groups.md>) |
+| STUDY-003 | DONE | P1 | fullstack | [List the proposed tasks assigned to the user and open one in the editor](<items/STUDY-003-open-proposed-task.md>) |
+| STUDY-004 | DONE | P1 | fullstack | [Submit a drawn query as an answer, check it on the server and show the attempt history](<items/STUDY-004-submit-and-check-answer.md>) |
+| STUDY-005 | DONE | P1 | fullstack | [End the proposed queries with a final submission that closes them for that user](<items/STUDY-005-final-submission-lock.md>) |
+| STUDY-010 | DONE | P1 | fullstack | [Submit a questionnaire once, validated on the server, with progress kept per page](<items/STUDY-010-submit-form-response.md>) |
+| STUDY-011 | DONE | P1 | fullstack | [Let admins export questionnaire responses as CSV and cover the whole T9 flow end to end](<items/STUDY-011-questionnaire-export-and-e2e.md>) |
+| STUDY-015 | DONE | P1 | fullstack | [Replace the placeholder questionnaires with the dissertation's evaluation questionnaire](<items/STUDY-015-dissertation-questionnaire.md>) |
+| STUDY-020 | REVIEW | P1 | fullstack | [Replace the dissertation questionnaire with the complete SUS plus the five notation items](<items/STUDY-020-evaluation-questionnaire-v3.md>) |
+| STUDY-021 | DONE | P1 | backend | [Compute the SUS score (0-100) and the notation score (0-20) in the questionnaire CSV](<items/STUDY-021-sus-and-notation-scores.md>) |
+| BUG-016 | DONE | P1 | bug | [Questionnaire CSV export only has columns of versions that were answered](<items/BUG-016-export-columns-only-for-answered-versions.md>) |
 | DATA-003 | DONE | P1 | data | [Extend PokemonGen1 with per-Pokémon strengths and Pokédex lore links](<items/DATA-003-pokemon-matchups-and-lore.md>) |
 | OPS-001 | DONE | P2 | operations | [Define container and JVM runtime packaging](<items/OPS-001-container-runtime.md>) |
 | DEC-009 | DONE | P1 | decision | [Decide captured C# versus Kotlin health response contract](<items/DEC-009-health-response-contract.md>) |
@@ -78,7 +96,6 @@ Ordered by dependencies, then priority among selection candidates. See [worker r
 | FE-028 | DONE | P1 | frontend | [Visualize how each filter narrows the result as a funnel](<items/FE-028-filter-funnel.md>) |
 | FE-029 | CANCELLED | P1 | frontend | [Show the filtered result as a live graph that changes with the range](<items/FE-029-filter-live-result-graph.md>) |
 | DEC-010 | DONE | P1 | decision | [Choose which numeric-filter visualization is merged into main](<items/DEC-010-choose-filter-visualization.md>) |
-| DEC-015 | DONE | P1 | decision | [Decide how the T9 brief changes the questionnaire and consent contract of STUDY-002](<items/DEC-015-t9-questionnaire-brief-differences.md>) |
 | QUAL-007 | DONE | P1 | quality | [Add the new frontend test layers and a GitHub Actions CI for all gates](<items/QUAL-007-new-frontend-tests-and-ci.md>) |
 | DEC-016 | DONE | P1 | decision | [Decide how the T10 brief changes the test and CI contract of QUAL-007](<items/DEC-016-t10-test-ci-brief-differences.md>) |
 | OPS-006 | DONE | P1 | operations | [Run db, backend and web together with Docker Compose](<items/OPS-006-docker-compose-stack.md>) |
@@ -86,7 +103,6 @@ Ordered by dependencies, then priority among selection candidates. See [worker r
 | FE-045 | DONE | P1 | frontend | [Edit value and value-variable filters with histogram and text suggestions](<items/FE-045-filter-editor.md>) |
 | FE-046 | DONE | P1 | frontend | [Run the query as ordered stages, choose values and apply them to the graph](<items/FE-046-run-query-exploration.md>) |
 | FE-047 | DONE | P1 | frontend | [Show the filter funnel with switchable steps and kept/total badges](<items/FE-047-filter-funnel-and-badges.md>) |
-| FE-048 | DONE | P1 | frontend | [Upload triples, load and export queries, auto layout and the guided tour](<items/FE-048-editor-utilities.md>) |
 | FE-049 | DONE | P1 | frontend | [Make the SvelteKit app the authoritative frontend and retire index2.html](<items/FE-049-legacy-cutover.md>) |
 | DEC-018 | DONE | P1 | decision | [Decide how the T12 brief changes the cutover done by FE-049](<items/DEC-018-t12-cutover-brief-differences.md>) |
 | DEC-019 | DONE | P1 | decision | [Decide what multiset comparison means when drawn answers run as SELECT DISTINCT](<items/DEC-019-multiset-and-distinct-answers.md>) |
@@ -121,7 +137,6 @@ Ordered by dependencies, then priority among selection candidates. See [worker r
 | FE-038 | DONE | P1 | frontend | [Suggest matching text values while typing a filter, like Search nodes](<items/FE-038-filter-text-suggestions.md>) |
 | FE-039 | DONE | P1 | frontend | [Count value-variable filters as funnel steps and show each step on its badge](<items/FE-039-filter-stack-value-variables.md>) |
 | FE-051 | DONE | P1 | documentation | [Add a style skill that makes every UI change follow the tokens and the styleguide](<items/FE-051-style-skill.md>) |
-| FE-053 | DONE | P1 | refactor | [Let the query editor start from a given query and endpoint and host an extra panel](<items/FE-053-reusable-query-editor.md>) |
 | FE-056 | DONE | P1 | frontend | [Show variables with readable names and make the exploration order clearer](<items/FE-056-readable-variable-names-and-order.md>) |
 | FE-057 | DONE | P1 | frontend | [Show node and predicate kinds with one colour rule and a three-column legend](<items/FE-057-node-and-predicate-notation-legend.md>) |
 | FE-059 | DONE | P1 | frontend | [Name value nodes "Literal value" and "Literal value variable" and say "Multiple results"](<items/FE-059-literal-value-terminology.md>) |
@@ -154,29 +169,15 @@ Ordered by dependencies, then priority among selection candidates. See [worker r
 | QUAL-021 | DONE | P1 | quality | [Stop remote endpoints from reaching internal hosts and bound uploads](<items/QUAL-021-ssrf-and-uploads.md>) |
 | QUAL-022 | DONE | P1 | quality | [Prove errors, logs and exports leak nothing and rendered data cannot run script](<items/QUAL-022-leaks-xss-headers.md>) |
 | SEC-001 | CANCELLED | P1 | security | [Decide and implement production endpoint, upload, and cache boundaries](<items/SEC-001-production-boundaries.md>) |
-| DEC-012 | DONE | P2 | decision | [Decide whether persistence tests keep embedded PostgreSQL or move to Testcontainers](<items/DEC-012-test-database-engine.md>) |
-| QUAL-011 | DONE | P2 | quality | [Run the persistence and real-stack tests on Testcontainers PostgreSQL](<items/QUAL-011-testcontainers-postgres.md>) |
-| STUDY-006 | DONE | P1 | fullstack | [Let an admin create, edit and retire proposed tasks by drawing the reference query](<items/STUDY-006-admin-task-management.md>) |
-| STUDY-007 | DONE | P1 | fullstack | [Let an admin put participants in groups and give each group its own tasks](<items/STUDY-007-participant-groups.md>) |
-| STUDY-003 | DONE | P1 | fullstack | [List the proposed tasks assigned to the user and open one in the editor](<items/STUDY-003-open-proposed-task.md>) |
-| STUDY-004 | DONE | P1 | fullstack | [Submit a drawn query as an answer, check it on the server and show the attempt history](<items/STUDY-004-submit-and-check-answer.md>) |
-| STUDY-005 | DONE | P1 | fullstack | [End the proposed queries with a final submission that closes them for that user](<items/STUDY-005-final-submission-lock.md>) |
 | STUDY-001 | DONE | P1 | fullstack | [Let a logged-in user solve proposed queries and submit answers once](<items/STUDY-001-proposed-queries-and-submission.md>) |
-| STUDY-008 | DONE | P1 | fullstack | [Ask logged-in users for research consent and store it before any response](<items/STUDY-008-research-consent.md>) |
-| STUDY-009 | DONE | P1 | fullstack | [Store the two questionnaire definitions and render them with the same validation on both sides](<items/STUDY-009-form-definitions.md>) |
-| STUDY-010 | DONE | P1 | fullstack | [Submit a questionnaire once, validated on the server, with progress kept per page](<items/STUDY-010-submit-form-response.md>) |
-| STUDY-011 | DONE | P1 | fullstack | [Let admins export questionnaire responses as CSV and cover the whole T9 flow end to end](<items/STUDY-011-questionnaire-export-and-e2e.md>) |
 | STUDY-002 | DONE | P1 | fullstack | [Show two questionnaires to logged-in users and store their answers](<items/STUDY-002-questionnaires.md>) |
 | STUDY-012 | DONE | P1 | fullstack | [Build two feature-rich proposed queries in the editor end to end and show what the database stored and returned](<items/STUDY-012-query-creation-test.md>) |
 | STUDY-013 | DONE | P1 | fullstack | [Offer the Brasileirão 2023 example questions as proposed tasks the user can solve like a tester](<items/STUDY-013-brasileirao-practice-tasks.md>) |
 | STUDY-014 | DONE | P1 | fullstack | [Mark on the task list whether each task was already attempted or solved](<items/STUDY-014-task-done-markers.md>) |
-| STUDY-015 | DONE | P1 | fullstack | [Replace the placeholder questionnaires with the dissertation's evaluation questionnaire](<items/STUDY-015-dissertation-questionnaire.md>) |
 | STUDY-016 | DONE | P1 | fullstack | [Save a drawn answer, with or without variables, and show the participant no correctness](<items/STUDY-016-save-answer-without-feedback.md>) |
 | STUDY-017 | DONE | P1 | fullstack | [Let an admin review each participant's last saved answer beside the task's reference query](<items/STUDY-017-admin-submission-review.md>) |
 | STUDY-018 | DONE | P1 | fullstack | [Export the last saved answers as a ZIP with plain-text diagrams for manual or AI-assisted grading](<items/STUDY-018-submission-export-plain-text.md>) |
 | STUDY-019 | REVIEW | P1 | fullstack | [Show the approved research terms on the consent screen and require the adult declaration](<items/STUDY-019-research-consent-text.md>) |
-| STUDY-020 | REVIEW | P1 | fullstack | [Replace the dissertation questionnaire with the complete SUS plus the five notation items](<items/STUDY-020-evaluation-questionnaire-v3.md>) |
-| STUDY-021 | DONE | P1 | backend | [Compute the SUS score (0-100) and the notation score (0-20) in the questionnaire CSV](<items/STUDY-021-sus-and-notation-scores.md>) |
 | STUDY-022 | REVIEW | P1 | fullstack | [Load the five PokemonGen1 research tasks R1-R5 as proposed tasks for the test group](<items/STUDY-022-research-pokemon-tasks.md>) |
 | BE-006 | DONE | P2 | backend | [List the selectable endpoints over GET /api/endpoints](<items/BE-006-built-in-endpoints-route.md>) |
 | BE-007 | DONE | P2 | backend | [Report database connectivity on GET /health without failing the query API](<items/BE-007-health-database-status.md>) |

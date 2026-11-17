@@ -127,7 +127,13 @@ class QuestionnaireService(
     /** The CSV of every response to [slug] (STUDY-011), or null when there is no such questionnaire. */
     suspend fun exportCsv(slug: String): String? {
         current(slug) ?: return null
-        return FormResponsesCsv.render(resources.forms.filter { it.slug == slug }, responses.export(slug))
+        val exported = responses.export(slug)
+        val versions = resources.forms.filter { it.slug == slug }
+        // Only versions somebody answered get columns, so an older questionnaire's columns are not all empty;
+        // with no responses the newest version's columns are the header.
+        val answered = versions.filter { form -> exported.any { it.version == form.version } }
+        val columns = answered.ifEmpty { listOfNotNull(versions.maxByOrNull { it.version }) }
+        return FormResponsesCsv.render(columns, exported)
     }
 
     /** The user's response to [slug], or null. */
