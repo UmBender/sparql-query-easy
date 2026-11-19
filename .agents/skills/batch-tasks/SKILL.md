@@ -36,7 +36,8 @@ runner must outlive this session, and only one session may run):
    decision the spec step would ask (architecture, scope, risky deviations,
    open decisions named in the card), and the policies: merge (default no),
    push (default no), open choices (`decide-and-record` or `block`), stop time
-   (`BATCH_STOP_AT`), model/effort (default `sonnet`/`medium`).
+   (`BATCH_STOP_AT`), model/effort (default `opus`/`xhigh`; override with
+   `BATCH_MODEL`/`BATCH_EFFORT`).
 5. **Commands.** For each task list the commands beyond the allowlist in
    `scripts/batch/settings.template.json`; verify each with `command -v`.
    Missing tools go to `.batch/requires` and to the plan as an owner

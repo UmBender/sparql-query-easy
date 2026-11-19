@@ -5,7 +5,7 @@
 - Merge: no. Push: no. The owner integrates in the morning (`git merge --no-ff batch/<ID>` in queue order).
 - Open choices: `decide-and-record` | `block`.
 - Stop at: <HH:MM or none> (`BATCH_STOP_AT`).
-- Model/effort: sonnet / medium unless a task says otherwise.
+- Model/effort: opus / xhigh (runner defaults; `BATCH_MODEL`/`BATCH_EFFORT` override).
 
 ## Owner prerequisites (before `batch.sh run`)
 - [ ] Working tree clean (commit or stash; the Obsidian workspace files count).

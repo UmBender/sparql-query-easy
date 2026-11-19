@@ -8,8 +8,8 @@ ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel) || exit 2
 cd "$ROOT" || exit 2
 B="$ROOT/.batch"
 ITEMS="$ROOT/tcc/90 - Tasks/items"
-MODEL=${BATCH_MODEL:-sonnet}
-EFFORT=${BATCH_EFFORT:-medium}
+MODEL=${BATCH_MODEL:-opus}
+EFFORT=${BATCH_EFFORT:-xhigh}
 ATTEMPT_TIMEOUT=${BATCH_TIMEOUT:-4h}
 CLAUDE=${BATCH_CLAUDE:-claude}
 PROBE_SECONDS=${BATCH_PROBE_SECONDS:-900}
