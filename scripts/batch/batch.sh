@@ -108,21 +108,27 @@ cmd_probe() { # one cheap session that tries the commands every gate needs; coun
 
 wait_net() { until net_ok; do log "network down; retry in 60 s"; sleep 60; done; }
 
+# Usage-limit wording, old and current (e.g. "You've hit your 5-hour limit · resets 5:50am").
+LIMIT_RE='usage limit|rate limit|limit reached|hit your [^"]*limit|resets? (at |in )?[0-9]'
+
 limit_hit() { # log file -> 0 when the session ended on a usage limit
-  grep -q -i -E 'usage limit|rate limit|limit reached|resets? (at|in)' "$1" 2>/dev/null &&
+  grep -q -i -E "$LIMIT_RE" "$1" 2>/dev/null &&
     jq -r 'select(.type=="result") | .is_error' "$1" 2>/dev/null | grep -q true
 }
 
 wait_limit() { # sleep to the reset time when the message carries one, otherwise probe every 15 min
   local f=$1 when secs
   when=$(grep -o -i -E 'resets? (at )?[0-9]{1,2}(:[0-9]{2})? ?(am|pm)?' "$f" | tail -1 | sed -E 's/^resets? (at )?//I')
-  if [ -n "$when" ] && secs=$(( $(date -d "$when" +%s 2>/dev/null || echo 0) - $(date +%s) )) && [ "$secs" -gt 0 ] && [ "$secs" -lt 86400 ]; then
+  if [ -n "$when" ] && secs=$(( $(date -d "$when" +%s 2>/dev/null || echo 0) - $(date +%s) )); then
+    [ "$secs" -le 0 ] && [ "$secs" -gt -86400 ] && secs=$((secs + 86400)) # the reset hour is tomorrow
+  fi
+  if [ -n "$when" ] && [ "${secs:-0}" -gt 0 ] && [ "$secs" -lt 86400 ]; then
     log "usage limit; sleeping until $when (${secs}s)"; sleep $((secs + 60)); return
   fi
   while :; do
     log "usage limit; probing in $((PROBE_SECONDS / 60)) min"; sleep "$PROBE_SECONDS"
     net_ok || continue
-    if out=$(timeout 300 "$CLAUDE" -p "answer only: ok" --model haiku --max-turns 1 2>&1) && ! grep -q -i -E 'usage limit|rate limit|limit reached' <<<"$out"; then return; fi
+    if out=$(timeout 300 "$CLAUDE" -p "answer only: ok" --model haiku --max-turns 1 2>&1) && ! grep -q -i -E "$LIMIT_RE" <<<"$out"; then return; fi
   done
 }
 
@@ -200,6 +206,8 @@ cmd_run() {
     cur=$(git branch --show-current)
     if [ -n "$(git status --porcelain)" ] && [ "$cur" != "batch/$id" ]; then log "dirty tree on $cur, not on batch/$id; stopping"; break; fi
     run_task "$id" "$base" "$gate"
+    # run_task returns early on blocked/failed paths; never leave the checkout on the task branch
+    [ "$(git branch --show-current)" = "batch/$id" ] && { git switch -q "$START_BRANCH" 2>/dev/null || git switch -q main; }
   done < <(queue_lines)
   log "batch finished; see: scripts/batch/batch.sh status"
 }
